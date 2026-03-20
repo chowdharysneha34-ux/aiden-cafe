@@ -31,8 +31,8 @@ const ElapsedTime = ({ createdAt, onUrgencyChange }) => {
   }, [createdAt, onUrgencyChange]);
 
   return (
-    <Typography variant="h5" fontWeight="900" display="flex" alignItems="center" gap={0.5}>
-      <AccessTimeIcon fontSize="medium" />
+    <Typography variant="subtitle1" fontWeight="900" display="flex" alignItems="center" gap={0.5}>
+      <AccessTimeIcon fontSize="small" />
       {elapsed}m
     </Typography>
   );
@@ -71,19 +71,19 @@ const OrderCard = ({ order, isPriority, togglePriority, updateStatus }) => {
       elevation={2} 
       sx={{ 
         display: 'flex', flexDirection: 'column', height: '100%',
-        borderTop: `6px solid ${borderColor}`,
+        borderTop: `4px solid ${borderColor}`,
         borderRadius: 2, overflow: 'hidden',
         opacity: order.status === 'READY' ? 0.85 : 1
       }}
     >
       {/* Card Header */}
-      <Box p={2} sx={{ bgcolor: headerBg, color: headerColor, borderBottom: '1px solid rgba(0,0,0,0.05)' }}>
+      <Box p={1.5} sx={{ bgcolor: headerBg, color: headerColor, borderBottom: '1px solid rgba(0,0,0,0.05)' }}>
         <Box display="flex" justifyContent="space-between" alignItems="flex-start">
           <Box>
-            <Typography variant="h5" fontWeight="900" lineHeight={1.1}>
+            <Typography variant="h6" fontWeight="900" lineHeight={1.1}>
               {order.customer_name}
             </Typography>
-            <Typography variant="subtitle1" fontWeight="700" sx={{ opacity: 0.8, mt: 0.5 }}>
+            <Typography variant="subtitle2" fontWeight="700" sx={{ opacity: 0.8, mt: 0.5 }}>
               {order.table_number ? `Table ${order.table_number}` : `Order #${order.id.substring(0,6).toUpperCase()}`}
             </Typography>
           </Box>
@@ -93,7 +93,7 @@ const OrderCard = ({ order, isPriority, togglePriority, updateStatus }) => {
               label={order.status} 
               size="small" 
               sx={{ 
-                mt: 1, fontWeight: 800, fontSize: '0.7rem',
+                mt: 0.5, fontWeight: 800, fontSize: '0.65rem', height: 20,
                 bgcolor: borderColor, color: '#fff'
               }} 
             />
@@ -102,24 +102,24 @@ const OrderCard = ({ order, isPriority, togglePriority, updateStatus }) => {
       </Box>
 
       {/* Card Body - Items */}
-      <Box p={2} flex={1} sx={{ bgcolor: '#fafafa', overflowY: 'auto' }}>
+      <Box p={1.5} flex={1} sx={{ bgcolor: '#fafafa', overflowY: 'auto' }}>
         {order.OrderItems?.map((item, idx) => (
           <Box 
             key={item.id} 
             display="flex" 
             justifyContent="space-between" 
             alignItems="flex-start" 
-            mb={1.5}
-            pb={1.5}
+            mb={1}
+            pb={1}
             borderBottom={idx === order.OrderItems.length - 1 ? 'none' : '1px dashed rgba(0,0,0,0.1)'}
           >
             <Box>
-              <Typography variant="h6" fontWeight="800" color="text.primary" sx={{ display: 'flex', alignItems: 'center', gap: 1 }}>
-                <Typography component="span" variant="h6" fontWeight="900" color="primary.main">{item.quantity}x</Typography>
+              <Typography variant="subtitle1" fontWeight="800" color="text.primary" sx={{ display: 'flex', alignItems: 'center', gap: 1 }}>
+                <Typography component="span" variant="subtitle1" fontWeight="900" color="primary.main">{item.quantity}x</Typography>
                 {item.MenuItem?.name}
               </Typography>
               {item.notes && (
-                <Typography variant="body2" color="error.main" fontWeight="600" ml={3.5} mt={0.5}>
+                <Typography variant="caption" color="error.main" fontWeight="700" ml={2.5} mt={0.25} display="block">
                   * {item.notes}
                 </Typography>
               )}
@@ -129,30 +129,30 @@ const OrderCard = ({ order, isPriority, togglePriority, updateStatus }) => {
       </Box>
 
       {/* Action Bar */}
-      <Box p={1.5} sx={{ bgcolor: '#fff', borderTop: '1px solid rgba(0,0,0,0.05)', display: 'flex', gap: 1 }}>
+      <Box p={1} sx={{ bgcolor: '#fff', borderTop: '1px solid rgba(0,0,0,0.05)', display: 'flex', gap: 1 }}>
         {order.status === 'PENDING' && (
           <Button 
-            fullWidth variant="contained" size="large" disableElevation
+            fullWidth variant="contained" size="small" disableElevation
             onClick={() => updateStatus(order.id, 'PREPARING')}
-            sx={{ bgcolor: '#ff9800', '&:hover': { bgcolor: '#f57c00' }, fontWeight: 800, py: 1.5, fontSize: '1rem' }}
+            sx={{ bgcolor: '#ff9800', '&:hover': { bgcolor: '#f57c00' }, fontWeight: 800, py: 0.5, fontSize: '0.8rem' }}
           >
             Start Preparing
           </Button>
         )}
         {order.status === 'PREPARING' && (
           <Button 
-            fullWidth variant="contained" size="large" disableElevation
+            fullWidth variant="contained" size="small" disableElevation
             onClick={() => updateStatus(order.id, 'READY')}
-            sx={{ bgcolor: '#4caf50', '&:hover': { bgcolor: '#388e3c' }, fontWeight: 800, py: 1.5, fontSize: '1rem' }}
+            sx={{ bgcolor: '#4caf50', '&:hover': { bgcolor: '#388e3c' }, fontWeight: 800, py: 0.5, fontSize: '0.8rem' }}
           >
             Mark Ready
           </Button>
         )}
         {order.status === 'READY' && (
           <Button 
-            fullWidth variant="outlined" size="large"
+            fullWidth variant="outlined" size="small"
             onClick={() => updateStatus(order.id, 'COMPLETED')}
-            sx={{ color: '#4caf50', borderColor: '#4caf50', fontWeight: 800, py: 1.5 }}
+            sx={{ color: '#4caf50', borderColor: '#4caf50', fontWeight: 800, py: 0.5, fontSize: '0.8rem' }}
           >
             Complete
           </Button>
@@ -160,17 +160,19 @@ const OrderCard = ({ order, isPriority, togglePriority, updateStatus }) => {
 
         {/* Quick Actions */}
         <IconButton 
+          size="small"
           onClick={() => togglePriority(order.id)}
-          sx={{ bgcolor: isPriority ? '#f3e5f5' : 'rgba(0,0,0,0.04)', color: isPriority ? '#7b1fa2' : 'inherit', borderRadius: 2 }}
+          sx={{ bgcolor: isPriority ? '#f3e5f5' : 'rgba(0,0,0,0.04)', color: isPriority ? '#7b1fa2' : 'inherit', borderRadius: 1.5 }}
         >
-          <PriorityHighIcon />
+          <PriorityHighIcon fontSize="small" />
         </IconButton>
         {order.status === 'PENDING' && (
           <IconButton 
+            size="small"
             onClick={() => updateStatus(order.id, 'CANCELLED')}
-            sx={{ bgcolor: '#ffebee', color: '#d32f2f', borderRadius: 2 }}
+            sx={{ bgcolor: '#ffebee', color: '#d32f2f', borderRadius: 1.5 }}
           >
-            <CloseIcon />
+            <CloseIcon fontSize="small" />
           </IconButton>
         )}
       </Box>
@@ -274,32 +276,32 @@ const OrdersPage = () => {
       
       {/* LEFT PANEL: Aggregated Items */}
       <Box sx={{ 
-        width: 300, flexShrink: 0, bgcolor: '#1a1a2e', color: 'white', 
+        width: 250, flexShrink: 0, bgcolor: '#1a1a2e', color: 'white', 
         display: 'flex', flexDirection: 'column', height: '100%' 
       }}>
-        <Box p={3} pb={2} bgcolor="rgba(255,255,255,0.05)">
-          <Typography variant="h5" fontWeight="900" sx={{ letterSpacing: -0.5, display: 'flex', alignItems: 'center', gap: 1 }}>
-            <ReceiptLongIcon />
+        <Box p={2.5} pb={1.5} bgcolor="rgba(255,255,255,0.05)">
+          <Typography variant="h6" fontWeight="900" sx={{ letterSpacing: -0.5, display: 'flex', alignItems: 'center', gap: 1 }}>
+            <ReceiptLongIcon fontSize="small" />
             Kitchen Display
           </Typography>
         </Box>
         
-        <Box p={3} flex={1} overflow="auto">
-          <Typography variant="overline" color="rgba(255,255,255,0.6)" fontWeight="800" sx={{ letterSpacing: 1.5 }}>
+        <Box p={2.5} flex={1} overflow="auto">
+          <Typography variant="caption" color="rgba(255,255,255,0.6)" fontWeight="800" sx={{ letterSpacing: 1 }}>
             To Prepare ({aggregatedCategories.reduce((acc, curr) => acc + curr[1], 0)})
           </Typography>
           
-          <Box display="flex" flexDirection="column" gap={2} mt={2}>
+          <Box display="flex" flexDirection="column" gap={1.5} mt={1.5}>
             {aggregatedCategories.length === 0 ? (
               <Typography variant="body2" sx={{ opacity: 0.5 }}>No items to prepare.</Typography>
             ) : (
               aggregatedCategories.map(([category, count]) => (
                 <Box key={category} display="flex" justifyContent="space-between" alignItems="center">
-                  <Typography variant="subtitle1" fontWeight="700">{category}</Typography>
+                  <Typography variant="body2" fontWeight="700">{category}</Typography>
                   <Chip 
                     label={count} 
                     size="small" 
-                    sx={{ bgcolor: 'rgba(255,255,255,0.2)', color: 'white', fontWeight: 900, fontSize: '0.9rem' }} 
+                    sx={{ bgcolor: 'rgba(255,255,255,0.2)', color: 'white', fontWeight: 900, fontSize: '0.75rem', height: 20 }} 
                   />
                 </Box>
               ))
@@ -307,24 +309,24 @@ const OrdersPage = () => {
           </Box>
         </Box>
 
-        <Box p={2} borderTop="1px solid rgba(255,255,255,0.1)">
+        <Box p={1.5} borderTop="1px solid rgba(255,255,255,0.1)">
           <Button 
-            fullWidth variant={showRecalled ? "contained" : "outlined"} 
+            fullWidth variant={showRecalled ? "contained" : "outlined"} size="small"
             onClick={() => setShowRecalled(!showRecalled)}
             sx={{ color: showRecalled ? '#1a1a2e' : 'white', borderColor: 'rgba(255,255,255,0.3)', bgcolor: showRecalled ? 'white' : 'transparent', fontWeight: 800, gap: 1 }}
           >
-            <HistoryIcon />
+            <HistoryIcon fontSize="small" />
             {showRecalled ? 'Live Orders' : 'Recall Completed'}
           </Button>
         </Box>
       </Box>
 
       {/* MAIN GRID: Order Cards */}
-      <Box sx={{ flex: 1, p: 3, bgcolor: '#ebedf0', overflowY: 'auto' }}>
+      <Box sx={{ flex: 1, p: 2, bgcolor: '#ebedf0', overflowY: 'auto' }}>
         <Box 
           display="grid" 
-          gridTemplateColumns="repeat(auto-fill, minmax(320px, 1fr))" 
-          gap={3} 
+          gridTemplateColumns="repeat(auto-fill, minmax(260px, 1fr))" 
+          gap={2} 
           alignItems="start"
         >
           {sortedOrders.length === 0 ? (
